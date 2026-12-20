@@ -1,6 +1,6 @@
 # EditNod
 
-English · [中文](README.zh-CN.md)
+English · [中文](README.zh-CN.md) · **[Try the live demo](https://metrox2018-eng.github.io/EditNod/)**
 
 EditNod is a TypeScript library for reviewing AI suggestions in a document. A model can flag a passage
 or propose a change. Reviewers see each suggestion in context and choose which edits to apply.

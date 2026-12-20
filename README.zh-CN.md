@@ -1,6 +1,6 @@
 # EditNod
 
-[English](README.md) · 中文
+[English](README.md) · 中文 · **[在线体验](https://metrox2018-eng.github.io/EditNod/)**
 
 EditNod 是一个 TypeScript 文档审阅库。AI 可以标记问题、提出修改，审阅者在正文中逐条决定是否接受。只有接受的修订才会写入文档。
 
