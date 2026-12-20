@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Both packages build before packing and include English and Chinese usage guides.
+  The React declarations include the disposable types Lexical needs for ES2022 consumers.
 - Isolated pending revisions from caller mutations and subscriber failures. Repeated insertions
   at the same position are applied once. Host saves check the context of each marked passage.
 - Added grouped review marks with three severity levels, `createMarkRangesTool`, editable

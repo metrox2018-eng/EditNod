@@ -22,8 +22,9 @@ npm run dev -w markdown-review
 ```
 
 Open the local URL printed in the terminal and select **Mark issues**. The demo uses scripted
-requests and needs no API key. Both packages are unpublished. Run `npm run build` to use them
-in this workspace.
+requests and needs no API key. Run `npm run build` to build both ESM packages from source.
+See the [core](packages/core/README.md) and [React](packages/react-mdxeditor/README.md)
+guides for package usage. [Release checks](docs/releasing.md) test both tarballs locally.
 
 ## Core
 
@@ -225,7 +226,7 @@ These rules belong to the host application; the library does not track editor st
 ## Examples
 
 - [`examples/markdown-review`](examples/markdown-review): a Markdown editor with a scripted assistant.
-  Choose **Mark issues** or open `/?marks` to inspect highlights. Select **Propose edit**
+  Choose **Mark issues** or [open the marks demo](https://metrox2018-eng.github.io/EditNod/?marks) to inspect highlights. Select **Propose edit**
   on a mark, then accept or reject the new revision.
   Choose **Update sync and history** to revise the Orbit Notes guide. Select a chat card to
   find its edit, then click an edit to find its message. Accept faster sync in chat and reject

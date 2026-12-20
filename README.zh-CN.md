@@ -20,7 +20,9 @@ npm run dev -w markdown-review
 ```
 
 在终端显示的本地地址打开 Demo，选择 **Mark issues**。示例使用预设请求，无需 API Key。
-两个包尚未发布到 npm。要在工作区内使用它们，请先运行 `npm run build`。
+在仓库根目录运行 `npm run build` 可构建两个 ESM 包。
+用法见[核心包](packages/core/README.zh-CN.md)和 [React 界面包](packages/react-mdxeditor/README.zh-CN.md)。
+[发布前检查](docs/releasing.md)会在本地验证两个安装包。
 
 ## Core
 
@@ -207,7 +209,7 @@ export function ReviewEditor({ markdown, contentSeq, revisions, busy, accept, re
 ## 示例
 
 - [`examples/markdown-review`](examples/markdown-review)：带脚本助手的 Markdown 编辑器。
-  选择 **Mark issues** 或直接打开 `/?marks`，点击正文高亮和右侧卡片互相定位。
+  选择 **Mark issues** 或[直接体验标记功能](https://metrox2018-eng.github.io/EditNod/?marks)，点击正文高亮和右侧卡片互相定位。
   点击 **Propose edit** 将建议转为修订，再决定接受或拒绝。
   选择 **Update sync and history**，让助手修改 Orbit Notes 指南中的同步间隔和历史记录保留时间。
   点击对话卡片定位正文修订，再点击正文修订找到对应消息。

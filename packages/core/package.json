@@ -1,7 +1,17 @@
 {
   "name": "@editnod/core",
   "version": "0.1.0",
-  "description": "Reviewable AI edits: anchor model-proposed edits to a document and accept or reject them.",
+  "description": "Anchor AI suggestions to document text and write only the edits a reviewer accepts. Zero runtime dependencies.",
+  "author": "Metro",
+  "homepage": "https://metrox2018-eng.github.io/EditNod/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metrox2018-eng/EditNod.git",
+    "directory": "packages/core"
+  },
+  "bugs": { "url": "https://github.com/metrox2018-eng/EditNod/issues" },
+  "keywords": ["document-review", "suggested-edits", "track-changes", "annotations", "typescript", "ai", "text-editing", "diff"],
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" },
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=20" },
@@ -14,7 +24,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean --tsconfig tsconfig.build.json",
-    "prepack": "node ../../scripts/copy-package-docs.mjs"
+    "prepack": "npm run build && node ../../scripts/copy-package-notices.mjs"
   },
   "devDependencies": {
     "tsup": "8.5.0"

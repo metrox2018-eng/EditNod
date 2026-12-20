@@ -1,7 +1,17 @@
 {
   "name": "@editnod/react-mdxeditor",
   "version": "0.1.0",
-  "description": "Review cards for AI-proposed edits inside MDXEditor.",
+  "description": "Review AI suggestions in MDXEditor with inline marks, revision cards and explicit accept or reject controls.",
+  "author": "Metro",
+  "homepage": "https://metrox2018-eng.github.io/EditNod/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metrox2018-eng/EditNod.git",
+    "directory": "packages/react-mdxeditor"
+  },
+  "bugs": { "url": "https://github.com/metrox2018-eng/EditNod/issues" },
+  "keywords": ["document-review", "suggested-edits", "track-changes", "annotations", "typescript", "react", "mdxeditor", "lexical", "markdown"],
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" },
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=20" },
@@ -14,8 +24,8 @@
   },
   "files": ["dist", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES"],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --clean --tsconfig tsconfig.build.json --external react --external react-dom && node -e \"require('node:fs').copyFileSync('src/styles.css','dist/styles.css')\"",
-    "prepack": "node ../../scripts/copy-package-docs.mjs"
+    "build": "tsup",
+    "prepack": "npm run build --workspace=@editnod/core && npm run build && node ../../scripts/copy-package-notices.mjs"
   },
   "dependencies": {
     "@editnod/core": "0.1.0"
