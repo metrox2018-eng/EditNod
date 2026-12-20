@@ -1,0 +1,16 @@
+{
+  "name": "editnod-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "build": "npm run build -ws --if-present"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "4.1.12",
+    "@types/node": "24.13.3"
+  }
+}

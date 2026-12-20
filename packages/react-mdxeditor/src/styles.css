@@ -1,0 +1,123 @@
+/*
+ * Styles for @editnod/react-mdxeditor review cards.
+ *
+ * Put the class `rl-review-root` on MDXEditor's content editable:
+ *   <MDXEditor contentEditableClassName="rl-review-root" ... />
+ * The rules that hide replaced blocks and outline the focused card are scoped to that container.
+ *
+ * Colours come from the CSS variables below; override them on any ancestor.
+ */
+:root {
+  --rl-del-bg: #fdecec;
+  --rl-del-fg: #8a1f1f;
+  --rl-ins-bg: #e8f6ec;
+  --rl-ins-fg: #1d5e33;
+  --rl-focus: #2f6fdf;
+}
+
+/* Resolve the palette where each colour is used, including nested host themes. */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --rl-del-bg: light-dark(#fdecec, #3a1d1f);
+    --rl-del-fg: light-dark(#8a1f1f, #f3b1b1);
+    --rl-ins-bg: light-dark(#e8f6ec, #183324);
+    --rl-ins-fg: light-dark(#1d5e33, #a6e3b8);
+    --rl-focus: light-dark(#2f6fdf, #7aa7ff);
+  }
+}
+
+/* Hide replaced blocks: a text block contains the sentinel mark; a structured block's host is the sentinel.
+   In a list only the innermost item holding the mark is hidden, not the list or the item wrapping a nested list. */
+.rl-review-root > :not(ul, ol):has(.rl-del-block),
+.rl-review-root li:has(.rl-del-block):not(:has(li .rl-del-block)),
+.rl-review-root > .rl-del-block { display: none; }
+
+/* The focused revision (see focusRevision). */
+.rl-review-root [data-diff-id].focused { outline: 2px solid var(--rl-focus); outline-offset: 2px; border-radius: 6px; }
+
+.rl-new-block {
+  position: relative; margin: 10px 0; border-radius: 6px; overflow: hidden; user-select: none;
+  font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.45;
+  border: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+}
+.rl-nb-actions { display: flex; justify-content: flex-end; align-items: center; gap: 4px; min-height: 30px; padding: 0 8px 3px 0; }
+.rl-nb-band { padding: 3px 0; }
+.rl-nb-band.del { background: var(--rl-del-bg); color: var(--rl-del-fg); }
+.rl-nb-band.del .rl-nb-text { text-decoration: line-through; text-decoration-thickness: 1px; }
+.rl-nb-band.del .rl-nb-text:has(.rl-nb-table) { text-decoration: none; }
+.rl-nb-band.del .rl-nb-table td, .rl-nb-band.del .rl-nb-table th { text-decoration: line-through; }
+.rl-nb-band.add { background: var(--rl-ins-bg); color: var(--rl-ins-fg); }
+.rl-nb-line { display: flex; align-items: flex-start; padding: 1px 14px; }
+.rl-nb-line.h1, .rl-nb-line.h2, .rl-nb-line.h3 { font-weight: 700; margin-top: 6px; }
+.rl-nb-line.li .rl-nb-text { padding-left: 12px; text-indent: -12px; }
+.rl-nb-line.li .rl-nb-text::before { content: '· '; }
+.rl-nb-line code { font-family: ui-monospace, monospace; font-size: 0.92em; background: color-mix(in oklab, currentColor 8%, transparent); padding: 0 3px; border-radius: 3px; }
+.rl-nb-sign { flex: 0 0 16px; width: 16px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; user-select: none; }
+.rl-nb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.rl-nb-img { max-width: 100%; max-height: 260px; border-radius: 4px; display: block; }
+.rl-nb-img-loading,
+.rl-nb-img-blocked { opacity: 0.7; font-size: 12.5px; overflow-wrap: anywhere; }
+.rl-nb-code { font-family: ui-monospace, monospace; font-size: 12.5px; margin: 0; white-space: pre-wrap; overflow-x: auto; }
+.rl-nb-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
+.rl-nb-table th, .rl-nb-table td { border: 1px solid color-mix(in oklab, currentColor 18%, transparent); padding: 2px 6px; text-align: left; vertical-align: top; }
+
+.rl-rv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 24px; padding: 0 10px;
+  border: 0; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.rl-rv-btn svg { width: 12px; height: 12px; flex: none; }
+.rl-rv-btn.acc { background: var(--rl-ins-fg); color: var(--rl-ins-bg); }
+.rl-rv-btn.acc:not(:disabled):hover { filter: brightness(0.9); }
+.rl-rv-btn.rej { background: color-mix(in oklab, currentColor 8%, transparent); color: inherit; }
+.rl-rv-btn.rej:not(:disabled):hover { background: var(--rl-del-bg); color: var(--rl-del-fg); }
+.rl-rv-btn:disabled { opacity: 0.5; cursor: default; }
+.rl-rv-btn:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+
+/* Review bar */
+.rl-review-bar { font-family: system-ui, sans-serif; font-size: 13px; border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent); padding: 6px 10px; }
+.rl-review-bar-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rl-review-bar-count { font-weight: 600; }
+.rl-review-bar-hint { opacity: 0.7; margin-right: auto; }
+.rl-review-nav { display: inline-flex; align-items: center; gap: 2px; }
+.rl-review-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.rl-review-nav-btn:hover:not(:disabled) { background: color-mix(in oklab, currentColor 8%, transparent); }
+.rl-review-nav-btn:disabled { opacity: 0.4; cursor: default; }
+.rl-review-nav-btn:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: -2px; }
+.rl-review-nav-pos { min-width: 3em; text-align: center; font-variant-numeric: tabular-nums; }
+.rl-btn { height: 26px; padding: 0 10px; border: 1px solid color-mix(in oklab, currentColor 20%, transparent); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+.rl-btn.primary { background: var(--rl-ins-fg); border-color: var(--rl-ins-fg); color: var(--rl-ins-bg); }
+.rl-btn:disabled { opacity: 0.5; cursor: default; }
+.rl-btn:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+.rl-review-bar-loose { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.rl-review-bar-loose li { display: flex; align-items: flex-start; gap: 6px; }
+.rl-loose-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.rl-loose-text del { background: var(--rl-del-bg); color: var(--rl-del-fg); }
+.rl-loose-text ins { background: var(--rl-ins-bg); color: var(--rl-ins-fg); text-decoration: none; }
+.rl-loose-text small { opacity: 0.7; }
+
+.rl-nb-inline { padding: 8px 14px; line-height: 1.9; overflow-wrap: anywhere; }
+.rl-nb-inline del, .rl-nb-inline ins {
+  padding: .12em .32em; border-radius: 4px; font-weight: 650;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.rl-nb-inline del { color: var(--rl-del-fg); background: var(--rl-del-bg); text-decoration: line-through; }
+.rl-nb-inline ins { color: var(--rl-ins-fg); background: var(--rl-ins-bg); text-decoration: none; }
+
+/* Annotations are distinct from Markdown highlights and from insert/delete bands. */
+.rl-mark-info { --rl-mark-color: #3678c0; }
+.rl-mark-warn { --rl-mark-color: #cd830c; }
+.rl-mark-error { --rl-mark-color: #ce5147; }
+.rl-review-root mark.rl-mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--rl-mark-color) 16%, transparent);
+  border-bottom: 2px solid var(--rl-mark-color);
+  border-radius: 3px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.rl-review-root .rl-mark:is(:hover, .focused) {
+  background: color-mix(in srgb, var(--rl-mark-color) 28%, transparent);
+  outline: 1px solid var(--rl-mark-color);
+  outline-offset: 1px;
+}

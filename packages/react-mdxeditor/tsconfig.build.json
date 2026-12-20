@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "ignoreDeprecations": "6.0",
+    "paths": {}
+  },
+  "references": [],
+  "include": [
+    "src"
+  ]
+}

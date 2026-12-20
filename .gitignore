@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+packages/*/README.md
+packages/*/README.zh-CN.md
+packages/*/LICENSE
+packages/*/THIRD_PARTY_NOTICES

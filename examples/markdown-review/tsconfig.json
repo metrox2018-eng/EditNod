@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../node_modules/.cache/tsc/markdown-review",
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@editnod/core": ["../../packages/core/src/index.ts"],
+      "@editnod/react-mdxeditor": ["../../packages/react-mdxeditor/src/index.ts"]
+    }
+  },
+  "references": [{ "path": "../../packages/core" }, { "path": "../../packages/react-mdxeditor" }],
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
+}

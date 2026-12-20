@@ -1,0 +1,29 @@
+{
+  "name": "markdown-review",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lexical/list": "0.48.0",
+    "@lexical/mark": "0.48.0",
+    "@lexical/react": "0.48.0",
+    "@mdxeditor/editor": "4.2.5",
+    "@editnod/core": "0.1.0",
+    "@editnod/react-mdxeditor": "0.1.0",
+    "lexical": "0.48.0",
+    "marked": "18.0.7",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.4"
+  }
+}

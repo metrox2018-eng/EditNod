@@ -1,0 +1,22 @@
+{
+  "name": "@editnod/core",
+  "version": "0.1.0",
+  "description": "Reviewable AI edits: anchor model-proposed edits to a document and accept or reject them.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --tsconfig tsconfig.build.json",
+    "prepack": "node ../../scripts/copy-package-docs.mjs"
+  },
+  "devDependencies": {
+    "tsup": "8.5.0"
+  }
+}
